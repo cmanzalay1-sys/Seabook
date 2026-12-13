@@ -70,7 +70,82 @@
             align-items: center;
         }
 
-        .login-card input {
+        /* Login method toggle */
+        .login-toggle {
+            display: flex;
+            width: 100%;
+            margin-bottom: 14px;
+            border: 1px solid #c8d9e8;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 10px 8px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            background: #f5f9fd;
+            color: #0b2a4a;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .toggle-btn.active {
+            background-color: #1a6bb0;
+            color: #ffffff;
+        }
+
+        .toggle-btn:not(.active):hover {
+            background-color: #e1eef9;
+        }
+
+        /* Phone input group */
+        .phone-group {
+            display: flex;
+            width: 100%;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .country-select {
+            flex: 0 0 110px;
+            padding: 14px 8px;
+            font-size: 15px;
+            border: 1px solid #c8d9e8;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #0b2a4a;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .country-select:focus {
+            border-color: #1a6bb0;
+            box-shadow: 0 0 0 2px #d4e8f7;
+        }
+
+        .phone-input {
+            flex: 1;
+            padding: 14px 16px;
+            font-size: 17px;
+            border: 1px solid #c8d9e8;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .phone-input:focus {
+            border-color: #1a6bb0;
+            box-shadow: 0 0 0 2px #d4e8f7;
+        }
+
+        .login-card input[type="text"],
+        .login-card input[type="password"],
+        .login-card input[type="email"],
+        .login-card input[type="tel"] {
             width: 100%;
             padding: 14px 16px;
             font-size: 17px;
@@ -84,6 +159,11 @@
         .login-card input:focus {
             border-color: #1a6bb0;
             box-shadow: 0 0 0 2px #d4e8f7;
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
         }
 
         .login-btn {
@@ -231,19 +311,32 @@
             .create-btn {
                 width: 100%;
             }
+
+            .country-select {
+                flex: 0 0 90px;
+                padding: 12px 6px;
+                font-size: 14px;
+            }
+
+            .phone-input {
+                padding: 12px;
+                font-size: 16px;
+            }
+
+            .toggle-btn {
+                font-size: 14px;
+                padding: 9px 6px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="main-container">
         <div class="left-section">
-            <!-- Seabook logo with a wave/sail motif -->
             <svg class="seabook-logo" viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg">
-                <!-- Circular wave emblem -->
                 <circle cx="36" cy="40" r="28" fill="#1a6bb0" />
                 <path d="M12 44 Q22 32 36 40 Q50 48 60 36" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" />
                 <path d="M12 52 Q22 40 36 48 Q50 56 60 44" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7" />
-                <!-- Sail -->
                 <path d="M36 18 L36 40 L50 34 Z" fill="#ffffff" opacity="0.9" />
                 <text x="72" y="58" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="52" fill="#1a6bb0">seabook</text>
             </svg>
@@ -252,12 +345,48 @@
 
         <div class="right-section">
             <div class="login-card">
-                <input type="text" placeholder="Email or phone number" aria-label="Email or phone number">
-                <input type="password" placeholder="Password" aria-label="Password">
-                <button class="login-btn">Log In</button>
+                <!-- Login method toggle -->
+                <div class="login-toggle" role="tablist" aria-label="Choose login method">
+                    <button type="button" class="toggle-btn active" id="emailTab" role="tab" aria-selected="true">Email</button>
+                    <button type="button" class="toggle-btn" id="phoneTab" role="tab" aria-selected="false">Phone</button>
+                </div>
+
+                <!-- Email login form -->
+                <form id="emailForm" class="login-form" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+                    <input type="email" id="emailInput" placeholder="Email address" aria-label="Email address" autocomplete="email">
+                    <input type="password" id="emailPassword" placeholder="Password" aria-label="Password" autocomplete="current-password">
+                    <button type="submit" class="login-btn">Log In</button>
+                </form>
+
+                <!-- Phone login form -->
+                <form id="phoneForm" class="login-form hidden" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+                    <div class="phone-group">
+                        <select class="country-select" id="countryCode" aria-label="Country code">
+                            <option value="+1">🇺🇸 +1</option>
+                            <option value="+44">🇬🇧 +44</option>
+                            <option value="+91">🇮🇳 +91</option>
+                            <option value="+63">🇵🇭 +63</option>
+                            <option value="+61">🇦🇺 +61</option>
+                            <option value="+49">🇩🇪 +49</option>
+                            <option value="+33">🇫🇷 +33</option>
+                            <option value="+81">🇯🇵 +81</option>
+                            <option value="+82">🇰🇷 +82</option>
+                            <option value="+86">🇨🇳 +86</option>
+                            <option value="+55">🇧🇷 +55</option>
+                            <option value="+52">🇲🇽 +52</option>
+                            <option value="+27">🇿🇦 +27</option>
+                            <option value="+234">🇳🇬 +234</option>
+                            <option value="+971">🇦🇪 +971</option>
+                        </select>
+                        <input type="tel" id="phoneInput" class="phone-input" placeholder="Phone number" aria-label="Phone number" autocomplete="tel">
+                    </div>
+                    <input type="password" id="phonePassword" placeholder="Password" aria-label="Password" autocomplete="current-password">
+                    <button type="submit" class="login-btn">Log In</button>
+                </form>
+
                 <a href="#" class="forgot-link">Forgot password?</a>
                 <div class="divider"></div>
-                <button class="create-btn">Create New Account</button>
+                <button type="button" class="create-btn">Create New Account</button>
             </div>
             <div class="below-card">
                 <a href="#">Create a Page</a> for a celebrity, brand or business.
@@ -272,5 +401,73 @@
         <br><br>
         <span>Seabook © 2025</span>
     </div>
+
+    <script>
+        (function() {
+            const emailTab = document.getElementById('emailTab');
+            const phoneTab = document.getElementById('phoneTab');
+            const emailForm = document.getElementById('emailForm');
+            const phoneForm = document.getElementById('phoneForm');
+
+            function switchToEmail() {
+                emailTab.classList.add('active');
+                emailTab.setAttribute('aria-selected', 'true');
+                phoneTab.classList.remove('active');
+                phoneTab.setAttribute('aria-selected', 'false');
+                emailForm.classList.remove('hidden');
+                phoneForm.classList.add('hidden');
+                // Focus first field
+                document.getElementById('emailInput').focus();
+            }
+
+            function switchToPhone() {
+                phoneTab.classList.add('active');
+                phoneTab.setAttribute('aria-selected', 'true');
+                emailTab.classList.remove('active');
+                emailTab.setAttribute('aria-selected', 'false');
+                phoneForm.classList.remove('hidden');
+                emailForm.classList.add('hidden');
+                // Focus first field
+                document.getElementById('phoneInput').focus();
+            }
+
+            emailTab.addEventListener('click', switchToEmail);
+            phoneTab.addEventListener('click', switchToPhone);
+
+            // Form submission handlers (prevent default for demo)
+            emailForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('emailInput').value.trim();
+                const password = document.getElementById('emailPassword').value;
+                if (!email || !password) {
+                    alert('Please enter both email and password.');
+                    return;
+                }
+                // Demo: show what would be sent
+                alert('Logging in with email:\n' + email + '\n(password hidden)');
+                // Here you would normally send data to a server
+            });
+
+            phoneForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const code = document.getElementById('countryCode').value;
+                const phone = document.getElementById('phoneInput').value.trim();
+                const password = document.getElementById('phonePassword').value;
+                if (!phone || !password) {
+                    alert('Please enter both phone number and password.');
+                    return;
+                }
+                // Demo: show what would be sent
+                alert('Logging in with phone:\n' + code + ' ' + phone + '\n(password hidden)');
+                // Here you would normally send data to a server
+            });
+
+            // Optional: auto-format phone input (digits only, basic)
+            const phoneInput = document.getElementById('phoneInput');
+            phoneInput.addEventListener('input', function() {
+                this.value = this.value.replace(/[^\d\s\-()]/g, '');
+            });
+        })();
+    </script>
 </body>
 </html>
